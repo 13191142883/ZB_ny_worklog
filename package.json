@@ -1,0 +1,11 @@
+{
+  "name": "team-worklog",
+  "private": true,
+  "scripts": {
+    "dev:server": "cd server && npm run dev",
+    "dev:miniapp": "cd miniapp && npm run dev:mp-weixin",
+    "build:server": "cd server && npm run build",
+    "build:miniapp": "cd miniapp && npm run build:mp-weixin",
+    "install:all": "cd server && npm install && cd ../miniapp && npm install"
+  }
+}

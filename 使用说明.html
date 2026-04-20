@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能源事业部工作日志系统 · 使用说明</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #4f96e8;
+    --blue-light: #e8f2ff;
+    --orange: #ff9800;
+    --orange-light: #fff3e0;
+    --green: #4caf50;
+    --green-light: #e8f5e9;
+    --purple: #9c27b0;
+    --purple-light: #f3e5f5;
+    --red: #e65c5c;
+    --gray-bg: #f7f8fa;
+    --gray-line: #e8eaed;
+    --text-primary: #1a1d23;
+    --text-secondary: #5c6370;
+    --text-muted: #9ba3af;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #fff;
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: linear-gradient(145deg, #0f1923 0%, #1a2d44 50%, #0d2035 100%);
+    color: #fff;
+    padding: 80px 40px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,150,232,0.25) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,150,232,0.15) 0%, transparent 70%);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(79,150,232,0.2);
+    border: 1px solid rgba(79,150,232,0.5);
+    color: #7dbcff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .cover h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .cover h1 span { color: #7dbcff; }
+  .cover-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  /* Phone mockup SVG container */
+  .cover-phones {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: var(--gray-bg);
+    border-bottom: 1px solid var(--gray-line);
+    padding: 32px 40px;
+  }
+  .toc-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--gray-line);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+  .toc-item:hover { border-color: var(--blue); }
+  .toc-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .toc-item-label { font-size: 13px; font-weight: 500; }
+  .toc-item-sub { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== MAIN LAYOUT ===== */
+  .doc-body { max-width: 720px; margin: 0 auto; }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    padding: 48px 40px 0;
+    position: relative;
+  }
+  .section-role-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .role-member { background: var(--blue-light); color: var(--blue); }
+  .role-admin { background: #fff0e8; color: #e07020; }
+  .section-title-big {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .section-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  /* ===== FEATURE BLOCKS ===== */
+  .feature-block {
+    padding: 0 40px 40px;
+  }
+  .feature-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .feature-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .feature-card {
+    background: var(--gray-bg);
+    border: 1px solid var(--gray-line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .feature-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Steps */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--text-primary); line-height: 1.6; }
+  .step-text strong { color: var(--blue); }
+
+  /* Work type pills */
+  .work-types {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .wt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .wt-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .wt-blue { background: var(--blue-light); color: var(--blue); }
+  .wt-orange { background: var(--orange-light); color: var(--orange); }
+  .wt-green { background: var(--green-light); color: var(--green); }
+  .wt-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* Tip box */
+  .tip {
+    display: flex;
+    gap: 10px;
+    background: #fffbf0;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+  .tip-icon { font-size: 16px; flex-shrink: 0; }
+  .tip-text { font-size: 13px; color: #7c5a00; line-height: 1.6; }
+  .tip-blue {
+    background: var(--blue-light);
+    border-color: #b3d4f7;
+  }
+  .tip-blue .tip-text { color: #1d4e8c; }
+
+  /* Divider */
+  .section-divider {
+    height: 1px;
+    background: var(--gray-line);
+    margin: 16px 40px 0;
+  }
+  .section-divider-thick {
+    height: 6px;
+    background: var(--gray-bg);
+    margin: 0;
+  }
+
+  /* Admin feature grid */
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .admin-tab-card {
+    background: #fff;
+    border: 1.5px solid var(--gray-line);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .admin-tab-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .admin-tab-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .admin-tab-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Me tab functions */
+  .me-funcs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .me-func-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--gray-line);
+    border-radius: 12px;
+  }
+  .me-func-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .me-func-info {}
+  .me-func-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .me-func-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ===== SVG ILLUSTRATIONS ===== */
+  .illustration {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--gray-line);
+  }
+
+  /* ===== FOOTER ===== */
+  .doc-footer {
+    background: var(--gray-bg);
+    border-top: 1px solid var(--gray-line);
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .footer-logo {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .feature-card { break-inside: avoid; }
+  }
+
+  @media (max-width: 480px) {
+    .cover { padding: 60px 24px 50px; }
+    .toc { padding: 24px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .section-header, .feature-block { padding-left: 24px; padding-right: 24px; }
+    .section-divider, .section-divider-thick { margin-left: 0; margin-right: 0; }
+    .admin-tabs { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">内部使用文档</div>
+  <h1>能源事业部<br><span>工作日志系统</span></h1>
+  <div class="cover-sub">微信小程序 · 使用说明手册</div>
+
+  <!-- Phone mockup illustrations -->
+  <div class="cover-phones">
+    <!-- Phone 1: Today page -->
+    <svg width="130" height="220" viewBox="0 0 130 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="126" height="216" rx="16" fill="#1e2a3a" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <rect x="10" y="14" width="110" height="192" rx="10" fill="#f7f8fa"/>
+      <!-- Status bar -->
+      <rect x="10" y="14" width="110" height="18" rx="10" fill="#f7f8fa"/>
+      <!-- WeekBar -->
+      <rect x="10" y="32" width="110" height="56" fill="white"/>
+      <text x="65" y="47" text-anchor="middle" font-size="7" fill="#666" font-family="sans-serif">本周 3/25–3/31 ▼</text>
+      <!-- Week days -->
+      <g font-size="5.5" font-family="sans-serif" text-anchor="middle">
+        <text x="26" y="60" fill="#999">一</text><text x="26" y="70" fill="#333" font-weight="bold">25</text>
+        <text x="42" y="60" fill="#999">二</text><text x="42" y="70" fill="#333" font-weight="bold">26</text>
+        <rect x="52" y="61" width="18" height="18" rx="5" fill="#4f96e8"/>
+        <text x="61" y="60" fill="#fff">三</text><text x="61" y="70" fill="#fff" font-weight="bold">27</text>
+        <text x="80" y="60" fill="#999">四</text><text x="80" y="70" fill="#333" font-weight="bold">28</text>
+        <text x="99" y="60" fill="#999">五</text><text x="99" y="70" fill="#333" font-weight="bold">29</text>
+      </g>
+      <!-- Nav arrows -->
+      <text x="15" y="65" font-size="9" fill="#4f96e8" font-family="sans-serif">←</text>
+      <text x="112" y="65" font-size="9" fill="#ddd" font-family="sans-serif">→</text>
+      <!-- Tabs -->
+      <rect x="10" y="88" width="110" height="22" fill="#fff"/>
+      <rect x="12" y="90" width="24" height="16" rx="8" fill="#fff3e0"/><text x="24" y="101" text-anchor="middle" font-size="6" fill="#ff9800" font-family="sans-serif">● 售前</text>
+      <rect x="38" y="90" width="24" height="16" rx="8" fill="#e8f5e9"/><text x="50" y="101" text-anchor="middle" font-size="6" fill="#4caf50" font-family="sans-serif">● 内务</text>
+      <rect x="64" y="90" width="24" height="16" rx="8" fill="#f3e5f5"/><text x="76" y="101" text-anchor="middle" font-size="6" fill="#9c27b0" font-family="sans-serif">● 研发</text>
+      <rect x="90" y="89" width="26" height="18" rx="9" fill="#4f96e8"/><text x="103" y="101" text-anchor="middle" font-size="6" fill="#fff" font-family="sans-serif" font-weight="bold">● 项目</text>
+      <!-- Content area -->
+      <rect x="10" y="110" width="110" height="94" fill="#f7f8fa"/>
+      <rect x="15" y="115" width="100" height="30" rx="6" fill="white"/>
+      <text x="20" y="124" font-size="6" fill="#999" font-family="sans-serif">选择地市</text>
+      <rect x="18" y="127" width="20" height="10" rx="4" fill="#4f96e8"/><text x="28" y="135" text-anchor="middle" font-size="5" fill="white" font-family="sans-serif">太原</text>
+      <rect x="40" y="127" width="20" height="10" rx="4" fill="#f0f0f0"/><text x="50" y="135" text-anchor="middle" font-size="5" fill="#666" font-family="sans-serif">大同</text>
+      <rect x="62" y="127" width="20" height="10" rx="4" fill="#f0f0f0"/><text x="72" y="135" text-anchor="middle" font-size="5" fill="#666" font-family="sans-serif">朔州</text>
+      <rect x="84" y="127" width="20" height="10" rx="4" fill="#f0f0f0"/><text x="94" y="135" text-anchor="middle" font-size="5" fill="#666" font-family="sans-serif">忻州</text>
+      <!-- Log textarea -->
+      <rect x="15" y="150" width="100" height="28" rx="6" fill="white" stroke="#e0e0e0" stroke-width="0.5"/>
+      <text x="20" y="161" font-size="5.5" fill="#bbb" font-family="sans-serif">描述今日工作内容...</text>
+      <!-- Submit btn -->
+      <rect x="15" y="184" width="100" height="14" rx="7" fill="#4f96e8"/>
+      <text x="65" y="194" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif" font-weight="bold">提交日志</text>
+    </svg>
+
+    <!-- Phone 2: Calendar popup -->
+    <svg width="130" height="220" viewBox="0 0 130 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="126" height="216" rx="16" fill="#1e2a3a" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <rect x="10" y="14" width="110" height="192" rx="10" fill="#f7f8fa"/>
+      <!-- Dimmed background -->
+      <rect x="10" y="14" width="110" height="192" rx="10" fill="rgba(0,0,0,0.4)"/>
+      <!-- Calendar panel -->
+      <rect x="18" y="50" width="94" height="130" rx="12" fill="white"/>
+      <!-- Cal header -->
+      <text x="65" y="70" text-anchor="middle" font-size="8" fill="#222" font-family="sans-serif" font-weight="bold">2026年3月</text>
+      <text x="25" y="70" text-anchor="middle" font-size="10" fill="#4f96e8" font-family="sans-serif">←</text>
+      <text x="105" y="70" text-anchor="middle" font-size="10" fill="#4f96e8" font-family="sans-serif">→</text>
+      <!-- Weekday headers -->
+      <g font-size="5.5" font-family="sans-serif" text-anchor="middle" fill="#aaa">
+        <text x="27" y="81">日</text><text x="40" y="81">一</text><text x="53" y="81">二</text>
+        <text x="66" y="81">三</text><text x="79" y="81">四</text><text x="92" y="81">五</text><text x="105" y="81">六</text>
+      </g>
+      <!-- Calendar dates row 1 -->
+      <g font-size="6" font-family="sans-serif" text-anchor="middle" fill="#333">
+        <text x="40" y="92">2</text><text x="53" y="92">3</text><text x="66" y="92">4</text>
+        <text x="79" y="92">5</text><text x="92" y="92">6</text><text x="105" y="92">7</text>
+      </g>
+      <text x="27" y="92" text-anchor="middle" font-size="6" fill="#ddd" font-family="sans-serif">1</text>
+      <!-- Row 2 -->
+      <g font-size="6" font-family="sans-serif" text-anchor="middle" fill="#333">
+        <text x="27" y="103">8</text><text x="40" y="103">9</text><text x="53" y="103">10</text>
+        <text x="66" y="103">11</text><text x="79" y="103">12</text><text x="92" y="103">13</text><text x="105" y="103">14</text>
+      </g>
+      <!-- log dots row 2 -->
+      <circle cx="40" cy="106" r="1.5" fill="#4f96e8"/><circle cx="53" cy="106" r="1.5" fill="#4f96e8"/>
+      <circle cx="92" cy="106" r="1.5" fill="#4f96e8"/>
+      <!-- Row 3 -->
+      <g font-size="6" font-family="sans-serif" text-anchor="middle" fill="#333">
+        <text x="27" y="114">15</text><text x="40" y="114">16</text><text x="53" y="114">17</text>
+        <text x="66" y="114">18</text><text x="79" y="114">19</text><text x="92" y="114">20</text><text x="105" y="114">21</text>
+      </g>
+      <circle cx="27" cy="117" r="1.5" fill="#4f96e8"/><circle cx="40" cy="117" r="1.5" fill="#4f96e8"/>
+      <circle cx="79" cy="117" r="1.5" fill="#4f96e8"/><circle cx="92" cy="117" r="1.5" fill="#4f96e8"/>
+      <!-- Row 4: selected 25 -->
+      <g font-size="6" font-family="sans-serif" text-anchor="middle">
+        <text x="27" y="125" fill="#333">22</text><text x="40" y="125" fill="#333">23</text>
+        <text x="53" y="125" fill="#333">24</text>
+        <circle cx="66" cy="122" r="9" fill="#4f96e8"/>
+        <text x="66" y="125" fill="white" font-weight="bold">25</text>
+        <text x="79" y="125" fill="#333">26</text><text x="92" y="125" fill="#333">27</text><text x="105" y="125" fill="#333">28</text>
+      </g>
+      <circle cx="27" cy="128" r="1.5" fill="#4f96e8"/>
+      <circle cx="79" cy="128" r="1.5" fill="#4f96e8"/>
+      <!-- Row 5 -->
+      <g font-size="6" font-family="sans-serif" text-anchor="middle" fill="#333">
+        <text x="27" y="136">29</text><text x="40" y="136">30</text><text x="53" y="136">31</text>
+      </g>
+      <circle cx="40" cy="139" r="1.5" fill="#4f96e8"/>
+      <!-- Close hint -->
+      <text x="65" y="170" text-anchor="middle" font-size="5.5" fill="#aaa" font-family="sans-serif">点击空白处关闭</text>
+    </svg>
+
+    <!-- Phone 3: Admin team view -->
+    <svg width="130" height="220" viewBox="0 0 130 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="126" height="216" rx="16" fill="#1e2a3a" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+      <rect x="10" y="14" width="110" height="192" rx="10" fill="#f7f8fa"/>
+      <!-- Header -->
+      <rect x="10" y="14" width="110" height="32" fill="#1a2d44"/>
+      <text x="20" y="28" font-size="7" fill="white" font-family="sans-serif" font-weight="bold">能源事业部 · 管理端</text>
+      <text x="20" y="38" font-size="5.5" fill="rgba(255,255,255,0.5)" font-family="sans-serif">第13周 · 3/25-3/31 · 8名成员</text>
+      <!-- Tabs -->
+      <rect x="10" y="46" width="110" height="18" fill="white"/>
+      <text x="32" y="58" text-anchor="middle" font-size="6.5" fill="#4f96e8" font-family="sans-serif" font-weight="bold">团队</text>
+      <text x="59" y="58" text-anchor="middle" font-size="6.5" fill="#999" font-family="sans-serif">项目</text>
+      <text x="84" y="58" text-anchor="middle" font-size="6.5" fill="#999" font-family="sans-serif">统计</text>
+      <text x="109" y="58" text-anchor="middle" font-size="6.5" fill="#999" font-family="sans-serif">我的</text>
+      <rect x="24" y="63" width="16" height="1.5" rx="1" fill="#4f96e8"/>
+      <!-- Date nav -->
+      <rect x="10" y="64" width="110" height="20" fill="white" stroke-width="0"/>
+      <text x="20" y="77" font-size="10" fill="#4f96e8" font-family="sans-serif">←</text>
+      <text x="65" y="77" text-anchor="middle" font-size="7" fill="#222" font-family="sans-serif" font-weight="bold">今天 3/27 周三 ▼</text>
+      <text x="110" y="77" text-anchor="middle" font-size="10" fill="#ddd" font-family="sans-serif">→</text>
+      <!-- Summary -->
+      <rect x="10" y="84" width="110" height="16" fill="#e8f2ff"/>
+      <text x="20" y="95" font-size="6" fill="#4f96e8" font-family="sans-serif">已交 6/8人</text>
+      <text x="80" y="95" font-size="6" fill="#4f96e8" font-family="sans-serif">工时 38h</text>
+      <!-- Member cards -->
+      <rect x="10" y="100" width="110" height="30" fill="white"/>
+      <circle cx="24" cy="115" r="8" fill="#4f96e8"/>
+      <text x="24" y="118" text-anchor="middle" font-size="6" fill="white" font-family="sans-serif">张</text>
+      <text x="38" y="112" font-size="6.5" fill="#222" font-family="sans-serif" font-weight="bold">张晓明</text>
+      <text x="38" y="122" font-size="5.5" fill="#999" font-family="sans-serif">8h · 3条</text>
+      <text x="108" y="117" text-anchor="end" font-size="6" fill="#4f96e8" font-family="sans-serif">收起</text>
+      <!-- Log detail -->
+      <rect x="10" y="130" width="110" height="22" fill="#fafafa"/>
+      <text x="20" y="140" font-size="5.5" fill="#4f96e8" font-family="sans-serif">太原电网系统升级</text>
+      <text x="108" y="140" text-anchor="end" font-size="5.5" fill="#666" font-family="sans-serif">4h</text>
+      <text x="20" y="149" font-size="5.5" fill="#555" font-family="sans-serif">完成接口联调，提交测试报告</text>
+      <!-- Member 2 -->
+      <rect x="10" y="152" width="110" height="26" fill="white"/>
+      <circle cx="24" cy="165" r="8" fill="#4caf50"/>
+      <text x="24" y="168" text-anchor="middle" font-size="6" fill="white" font-family="sans-serif">李</text>
+      <text x="38" y="162" font-size="6.5" fill="#222" font-family="sans-serif" font-weight="bold">李芳</text>
+      <text x="38" y="172" font-size="5.5" fill="#999" font-family="sans-serif">6h · 2条</text>
+      <text x="108" y="167" text-anchor="end" font-size="6" fill="#4f96e8" font-family="sans-serif">展开</text>
+      <!-- Member 3 no log -->
+      <rect x="10" y="178" width="110" height="24" fill="white"/>
+      <circle cx="24" cy="190" r="8" fill="#e0e0e0"/>
+      <text x="24" y="193" text-anchor="middle" font-size="6" fill="#999" font-family="sans-serif">王</text>
+      <text x="38" y="187" font-size="6.5" fill="#222" font-family="sans-serif" font-weight="bold">王磊</text>
+      <text x="38" y="197" font-size="5.5" fill="#e65c5c" font-family="sans-serif">未提交</text>
+    </svg>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <div class="doc-body">
+    <div class="toc-title">目录</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#member">
+        <div class="toc-dot" style="background:#4f96e8"></div>
+        <div>
+          <div class="toc-item-label">团队成员使用说明</div>
+          <div class="toc-item-sub">登录 · 日志记录 · 项目查看</div>
+        </div>
+      </a>
+      <a class="toc-item" href="#admin">
+        <div class="toc-dot" style="background:#e07020"></div>
+        <div>
+          <div class="toc-item-label">管理员使用说明</div>
+          <div class="toc-item-sub">团队监控 · 项目管理 · 系统配置</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider-thick"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: MEMBER -->
+<!-- ============================================================ -->
+<div class="doc-body" id="member">
+
+  <div class="section-header">
+    <div class="section-role-tag role-member">👤 团队成员</div>
+    <div class="section-title-big">日常工作记录指南</div>
+    <div class="section-desc">每天花几分钟记录你的工作内容，系统会自动汇总到项目和周报中，让管理员清晰了解团队进展。</div>
+  </div>
+
+  <!-- Step 1: Login -->
+  <div class="feature-block">
+    <div class="feature-label">
+      <div class="feature-num">1</div>
+      <div class="feature-title">登录与注册</div>
+    </div>
+    <div class="feature-card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot">1</div>
+          <div class="step-text">打开小程序，输入<strong>手机号</strong>和<strong>密码</strong>登录</div>
+        </div>
+        <div class="step">
+          <div class="step-dot">2</div>
+          <div class="step-text">首次使用需要<strong>注册账号</strong>，填写姓名、手机号、密码后提交</div>
+        </div>
+        <div class="step">
+          <div class="step-dot">3</div>
+          <div class="step-text">注册后账号处于<strong>待审核</strong>状态，等管理员审核通过后即可登录</div>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:16px">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text">审核通过后，管理员会通知你。如长时间未审核，可联系部门管理员。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Step 2: Today logs -->
+  <div class="feature-block" style="padding-top:28px">
+    <div class="feature-label">
+      <div class="feature-num">2</div>
+      <div class="feature-title">记录今日工作（核心功能）</div>
+    </div>
+
+    <!-- Illustration: WeekBar -->
+    <div class="illustration">
+      <svg width="100%" viewBox="0 0 640 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="120" fill="white"/>
+        <!-- Week header -->
+        <text x="32" y="38" font-size="13" fill="#4f96e8" font-family="sans-serif" font-weight="bold">←</text>
+        <text x="320" y="38" text-anchor="middle" font-size="14" fill="#555" font-family="sans-serif">本周 3/25–3/31 ▼</text>
+        <text x="608" y="38" text-anchor="end" font-size="13" fill="#ddd" font-family="sans-serif" font-weight="bold">→</text>
+        <!-- 7 day cells -->
+        <g font-family="sans-serif" text-anchor="middle">
+          <!-- Mon -->
+          <text x="80" y="62" font-size="12" fill="#aaa">一</text>
+          <text x="80" y="82" font-size="18" fill="#333" font-weight="600">25</text>
+          <circle cx="80" cy="96" r="3" fill="#4f96e8"/>
+          <!-- Tue -->
+          <text x="170" y="62" font-size="12" fill="#aaa">二</text>
+          <text x="170" y="82" font-size="18" fill="#333" font-weight="600">26</text>
+          <circle cx="170" cy="96" r="3" fill="#4f96e8"/>
+          <!-- Wed ACTIVE -->
+          <rect x="230" y="50" width="80" height="58" rx="12" fill="#4f96e8"/>
+          <text x="270" y="68" font-size="12" fill="white">三</text>
+          <text x="270" y="90" font-size="18" fill="white" font-weight="700">27</text>
+          <circle cx="270" cy="104" r="3" fill="rgba(255,255,255,0.7)"/>
+          <!-- Thu -->
+          <text x="370" y="62" font-size="12" fill="#aaa">四</text>
+          <text x="370" y="82" font-size="18" fill="#333" font-weight="600">28</text>
+          <!-- Fri -->
+          <text x="460" y="62" font-size="12" fill="#aaa">五</text>
+          <text x="460" y="82" font-size="18" fill="#333" font-weight="600">29</text>
+          <!-- Sat -->
+          <text x="550" y="62" font-size="12" fill="#aaa">六</text>
+          <text x="550" y="82" font-size="18" fill="#333" font-weight="600">30</text>
+          <!-- Sun -->
+          <text x="620" y="62" font-size="12" fill="#aaa">日</text>
+          <text x="620" y="82" font-size="18" fill="#333" font-weight="600">31</text>
+        </g>
+        <!-- Annotation -->
+        <line x1="320" y1="24" x2="320" y2="12" stroke="#4f96e8" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="220" y="2" width="200" height="18" rx="9" fill="#e8f2ff"/>
+        <text x="320" y="14" text-anchor="middle" font-size="10" fill="#4f96e8" font-family="sans-serif">点此处打开月历选择日期</text>
+        <!-- Dot annotation -->
+        <line x1="80" y1="96" x2="80" y2="114" stroke="#999" stroke-width="0.8" stroke-dasharray="2,2"/>
+        <text x="80" y="118" text-anchor="middle" font-size="9" fill="#999" font-family="sans-serif">小点=有日志</text>
+      </svg>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-card-title">① 选择日期</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">顶部周条默认显示本周，点击具体某天切换日期</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击 <strong>← →</strong> 切换上下周；点击 <strong>周标题文字</strong>（如"本周 3/25–3/31"）打开月历选择任意日期</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">月历中有<strong>蓝色小点</strong>的日期表示当天已有日志记录</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card" style="margin-top:12px">
+      <div class="feature-card-title">② 选择工作类型</div>
+      <div class="work-types">
+        <div class="wt-pill wt-orange"><div class="wt-dot" style="background:#ff9800"></div>售前</div>
+        <div class="wt-pill wt-green"><div class="wt-dot" style="background:#4caf50"></div>内务</div>
+        <div class="wt-pill wt-purple"><div class="wt-dot" style="background:#9c27b0"></div>研发</div>
+        <div class="wt-pill wt-blue"><div class="wt-dot" style="background:#4f96e8"></div>项目</div>
+      </div>
+      <div style="font-size:13px; color:var(--text-secondary); line-height:1.7;">
+        根据当日工作性质选择对应分类标签。选择<strong>「项目」</strong>时，需进一步选择所属地市和具体项目名称。
+      </div>
+    </div>
+
+    <!-- Illustration: Project select flow -->
+    <div class="illustration" style="margin-top:12px">
+      <svg width="100%" viewBox="0 0 640 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="90" fill="#f7f8fa"/>
+        <text x="24" y="20" font-size="11" fill="#666" font-family="sans-serif" font-weight="600">选择地市</text>
+        <!-- City chips -->
+        <rect x="24" y="28" width="54" height="24" rx="12" fill="#4f96e8"/>
+        <text x="51" y="44" text-anchor="middle" font-size="12" fill="white" font-family="sans-serif" font-weight="600">太原</text>
+        <rect x="84" y="28" width="54" height="24" rx="12" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+        <text x="111" y="44" text-anchor="middle" font-size="12" fill="#666" font-family="sans-serif">大同</text>
+        <rect x="144" y="28" width="54" height="24" rx="12" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+        <text x="171" y="44" text-anchor="middle" font-size="12" fill="#666" font-family="sans-serif">朔州</text>
+        <rect x="204" y="28" width="54" height="24" rx="12" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+        <text x="231" y="44" text-anchor="middle" font-size="12" fill="#666" font-family="sans-serif">忻州</text>
+        <rect x="264" y="28" width="54" height="24" rx="12" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+        <text x="291" y="44" text-anchor="middle" font-size="12" fill="#666" font-family="sans-serif">吕梁</text>
+        <text x="330" y="44" font-size="14" fill="#aaa" font-family="sans-serif">···</text>
+        <!-- Arrow -->
+        <text x="400" y="48" font-size="22" fill="#4f96e8" font-family="sans-serif" font-weight="bold">→</text>
+        <!-- Project list -->
+        <rect x="436" y="16" width="180" height="60" rx="10" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+        <rect x="443" y="24" width="8" height="8" rx="2" fill="#4f96e8"/>
+        <text x="457" y="32" font-size="11" fill="#333" font-family="sans-serif">太原电网系统升级改造</text>
+        <line x1="443" y1="38" x2="611" y2="38" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="443" y="44" width="8" height="8" rx="2" fill="#4caf50"/>
+        <text x="457" y="52" font-size="11" fill="#333" font-family="sans-serif">太原变电站扩容项目</text>
+        <line x1="443" y1="58" x2="611" y2="58" stroke="#f0f0f0" stroke-width="1"/>
+        <rect x="443" y="64" width="8" height="8" rx="2" fill="#ff9800"/>
+        <text x="457" y="72" font-size="11" fill="#999" font-family="sans-serif">···更多项目</text>
+      </svg>
+    </div>
+
+    <div class="feature-card" style="margin-top:12px">
+      <div class="feature-card-title">③ 填写工作内容并提交</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">在文本框输入工作描述，也可以点击<strong>🎤 语音</strong>按钮说出内容，AI 会自动识别并解析</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">设置本次工作的<strong>工时</strong>（小时数）</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击<strong>「提交日志」</strong>，记录保存成功后会显示在下方日志列表中</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">已提交的日志可以随时<strong>编辑</strong>或<strong>删除</strong></div>
+        </div>
+      </div>
+      <div class="tip tip-blue" style="margin-top:12px">
+        <span class="tip-icon">🤖</span>
+        <span class="tip-text"><strong>AI 智能解析</strong>：语音或文字输入后，AI 会自动匹配关联项目、预估工时，你只需核对确认即可，大幅减少填写时间。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Step 3: Projects page -->
+  <div class="feature-block" style="padding-top:28px">
+    <div class="feature-label">
+      <div class="feature-num">3</div>
+      <div class="feature-title">查看项目与历史日志</div>
+    </div>
+    <div class="feature-card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">底部导航切换到<strong>「项目」</strong>页面，显示所有你参与的项目</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">可按<strong>地市、分类、状态</strong>筛选，或点击开始/结束日期打开日历选择时间范围</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击某个项目卡片的<strong>「展开」</strong>，可查看该项目在所选时间范围内的所有日志记录</div>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">📌</span>
+        <span class="tip-text">项目列表只显示管理员为你配置了权限的项目。如有项目找不到，请联系管理员添加。</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider-thick" style="margin-top:20px; height:12px; background:var(--gray-bg)"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: ADMIN -->
+<!-- ============================================================ -->
+<div class="doc-body" id="admin">
+
+  <div class="section-header">
+    <div class="section-role-tag role-admin">⚙️ 管理员</div>
+    <div class="section-title-big">团队与系统管理指南</div>
+    <div class="section-desc">管理员拥有完整的团队视图，可查看所有成员的工作动态、管理项目与人员配置，并配置 AI 功能。</div>
+  </div>
+
+  <!-- Admin tabs overview -->
+  <div class="feature-block">
+    <div class="feature-label">
+      <div class="feature-num" style="background:#e07020">●</div>
+      <div class="feature-title">四大功能区（底部导航）</div>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab-card" style="border-color:#dbeafe">
+        <span class="admin-tab-icon">👥</span>
+        <div class="admin-tab-name" style="color:#4f96e8">团队</div>
+        <div class="admin-tab-desc">查看指定日期全员工作日志，了解提交情况和总工时</div>
+      </div>
+      <div class="admin-tab-card" style="border-color:#d1fae5">
+        <span class="admin-tab-icon">📊</span>
+        <div class="admin-tab-name" style="color:#059669">项目</div>
+        <div class="admin-tab-desc">各项目工时汇总排行、进度条、一键 AI 总结</div>
+      </div>
+      <div class="admin-tab-card" style="border-color:#fde68a">
+        <span class="admin-tab-icon">📈</span>
+        <div class="admin-tab-name" style="color:#d97706">统计</div>
+        <div class="admin-tab-desc">热力图、成员工时排名、项目分布图表</div>
+      </div>
+      <div class="admin-tab-card" style="border-color:#ede9fe">
+        <span class="admin-tab-icon">🔧</span>
+        <div class="admin-tab-name" style="color:#7c3aed">我的</div>
+        <div class="admin-tab-desc">用户审核、人员管理、项目配置、AI 设置</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Team tab detail -->
+  <div class="feature-block" style="padding-top:28px">
+    <div class="feature-label">
+      <div class="feature-num">1</div>
+      <div class="feature-title">团队日志查看</div>
+    </div>
+
+    <!-- Illustration: Admin team view -->
+    <div class="illustration">
+      <svg width="100%" viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="180" fill="white"/>
+        <!-- Date nav bar -->
+        <rect width="640" height="50" fill="#1a2d44"/>
+        <text x="32" y="30" font-size="22" fill="#4f96e8" font-family="sans-serif">←</text>
+        <text x="320" y="32" text-anchor="middle" font-size="16" fill="white" font-family="sans-serif" font-weight="bold">今天 3/27 周三 ▼</text>
+        <rect x="230" y="36" width="180" height="1.5" rx="1" fill="rgba(79,150,232,0.4)"/>
+        <text x="608" y="30" text-anchor="end" font-size="22" fill="rgba(255,255,255,0.2)" font-family="sans-serif">→</text>
+        <rect x="490" y="16" width="80" height="22" rx="11" fill="rgba(79,150,232,0.2)" stroke="rgba(79,150,232,0.4)" stroke-width="1"/>
+        <text x="530" y="31" text-anchor="middle" font-size="11" fill="#7dbcff" font-family="sans-serif">回今天</text>
+        <!-- Summary bar -->
+        <rect y="50" width="640" height="34" fill="#e8f2ff"/>
+        <text x="32" y="72" font-size="13" fill="#4f96e8" font-family="sans-serif">✓ 已交 6/8人</text>
+        <text x="200" y="72" font-size="13" fill="#4f96e8" font-family="sans-serif">⏱ 总工时 38h</text>
+        <!-- Annotation -->
+        <text x="500" y="65" font-size="11" fill="#999" font-family="sans-serif">点日期标题打开月历</text>
+        <line x1="490" y1="62" x2="400" y2="32" stroke="#aaa" stroke-width="0.8" stroke-dasharray="3,2"/>
+        <!-- Person row 1 expanded -->
+        <rect y="84" width="640" height="55" fill="white"/>
+        <circle cx="52" cy="112" r="18" fill="#4f96e8"/>
+        <text x="52" y="117" text-anchor="middle" font-size="14" fill="white" font-family="sans-serif" font-weight="bold">张</text>
+        <text x="84" y="104" font-size="14" fill="#222" font-family="sans-serif" font-weight="700">张晓明</text>
+        <text x="84" y="122" font-size="12" fill="#999" font-family="sans-serif">8h · 3条日志</text>
+        <rect x="560" y="100" width="64" height="24" rx="12" fill="#f0f0f0"/>
+        <text x="592" y="116" text-anchor="middle" font-size="12" fill="#666" font-family="sans-serif">收起 ↑</text>
+        <!-- Log entry -->
+        <rect y="139" width="640" height="41" fill="#fafafa"/>
+        <rect x="20" y="148" width="600" height="24" rx="6" fill="white" stroke="#f0f0f0" stroke-width="1"/>
+        <text x="36" y="164" font-size="12" fill="#4f96e8" font-family="sans-serif">太原电网系统升级改造</text>
+        <text x="580" y="164" text-anchor="end" font-size="12" fill="#666" font-family="sans-serif">4h</text>
+      </svg>
+    </div>
+
+    <div class="feature-card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">顶部显示当前日期，点击 <strong>← →</strong> 切换前后一天；点击<strong>日期标题</strong>打开月历</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">蓝色汇总栏显示当天<strong>已提交人数</strong>和<strong>总工时</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击某人的<strong>展开</strong>查看详细日志；红色"未提交"标注未填写日志的成员</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击成员姓名可进入<strong>成员详情</strong>，查看其本周计划、历史日志和工时统计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Project tab -->
+  <div class="feature-block" style="padding-top:28px">
+    <div class="feature-label">
+      <div class="feature-num">2</div>
+      <div class="feature-title">项目工时看板</div>
+    </div>
+    <div class="feature-card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">按<strong>投入工时</strong>降序展示所有项目，含进度条直观对比各项目占比</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击 <strong>「AI 总结」</strong>，系统读取近期日志，自动生成该项目的进展摘要</div>
+        </div>
+        <div class="step">
+          <div class="step-dot" style="background:#666">·</div>
+          <div class="step-text">点击 <strong>「详情」</strong> 进入项目时间轴，按日期查看所有成员的工作记录</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Me tab admin functions -->
+  <div class="feature-block" style="padding-top:28px">
+    <div class="feature-label">
+      <div class="feature-num">3</div>
+      <div class="feature-title">「我的」— 系统管理功能</div>
+    </div>
+    <div class="me-funcs">
+      <div class="me-func-row">
+        <div class="me-func-icon" style="background:#fff3e0">✅</div>
+        <div class="me-func-info">
+          <div class="me-func-name">用户审核</div>
+          <div class="me-func-desc">审核新注册的成员申请，点击「通过」后该成员即可正常登录使用系统</div>
+        </div>
+      </div>
+      <div class="me-func-row">
+        <div class="me-func-icon" style="background:#e8f5e9">👤</div>
+        <div class="me-func-info">
+          <div class="me-func-name">人员管理</div>
+          <div class="me-func-desc">查看所有团队成员，可启用或停用账号（停用后该成员无法登录）</div>
+        </div>
+      </div>
+      <div class="me-func-row">
+        <div class="me-func-icon" style="background:#e8f2ff">📁</div>
+        <div class="me-func-info">
+          <div class="me-func-name">项目管理</div>
+          <div class="me-func-desc">
+            新建、编辑、归档或删除项目（可设置名称、地市、分类、颜色）<br>
+            <strong>配置成员</strong>：为每个项目指定可见成员，未配置时仅管理员可见
+          </div>
+        </div>
+      </div>
+      <div class="me-func-row">
+        <div class="me-func-icon" style="background:#f3e5f5">🤖</div>
+        <div class="me-func-info">
+          <div class="me-func-name">LLM 配置</div>
+          <div class="me-func-desc">配置 AI 服务商（DeepSeek / 通义千问 / Ollama 等）、API Key 和模型名称。修改后立即生效，无需重启。</div>
+        </div>
+      </div>
+      <div class="me-func-row">
+        <div class="me-func-icon" style="background:#fef3c7">📝</div>
+        <div class="me-func-info">
+          <div class="me-func-name">Prompt 管理</div>
+          <div class="me-func-desc">编辑 AI 解析日志、生成周报等功能所使用的提示词模板，适配团队的表达习惯</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top:16px">
+      <span class="tip-icon">⚠️</span>
+      <span class="tip-text"><strong>项目成员配置很重要</strong>：只有被配置到项目成员列表中的人员，才能在日志记录时看到并选择该项目。请及时为新加入的成员分配项目权限。</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="doc-body">
+    <div class="footer-logo">能源事业部工作日志系统</div>
+    <div>如遇问题请联系系统管理员 · 内部文档仅供团队使用</div>
+  </div>
+</div>
+
+</body>
+</html>

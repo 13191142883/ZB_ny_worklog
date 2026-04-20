@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.db
+*.sqlite
+.DS_Store
+*.tsbuildinfo
+miniapp/dist/
+miniapp/unpackage/
+logs/
+server/dist/
+server/data/

@@ -1,0 +1,77 @@
+{
+  "pages": [
+    {
+      "path": "pages/today/index",
+      "style": { "navigationBarTitleText": "今天" }
+    },
+    {
+      "path": "pages/week/index",
+      "style": { "navigationBarTitleText": "本周" }
+    },
+    {
+      "path": "pages/projects/index",
+      "style": { "navigationBarTitleText": "项目" }
+    },
+    {
+      "path": "pages/login/index",
+      "style": { "navigationBarTitleText": "登录", "navigationStyle": "custom", "backgroundColor": "#f2f2f2" }
+    },
+    {
+      "path": "pages/admin/index",
+      "style": { "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/admin-approval/index",
+      "style": { "navigationBarTitleText": "审批" }
+    },
+    {
+      "path": "pages/admin-team/index",
+      "style": { "navigationBarTitleText": "团队" }
+    },
+    {
+      "path": "pages/admin-projects/index",
+      "style": { "navigationBarTitleText": "项目全景" }
+    },
+    {
+      "path": "pages/admin-llm/index",
+      "style": { "navigationBarTitleText": "LLM 配置" }
+    },
+    {
+      "path": "pages/admin-prompts/index",
+      "style": { "navigationBarTitleText": "提示词管理" }
+    },
+    {
+      "path": "pages/me/index",
+      "style": { "navigationBarTitleText": "我的" }
+    },
+    {
+      "path": "pages/help/index",
+      "style": { "navigationBarTitleText": "使用说明" }
+    },
+    {
+      "path": "pages/change-password/index",
+      "style": { "navigationBarTitleText": "修改密码" }
+    },
+    {
+      "path": "pages/admin-users/index",
+      "style": { "navigationBarTitleText": "用户管理" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "工作日志",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F5F6FA"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4f96e8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/today/index",    "text": "日志" },
+      { "pagePath": "pages/projects/index", "text": "项目" },
+      { "pagePath": "pages/me/index",       "text": "我的" }
+    ]
+  }
+}
